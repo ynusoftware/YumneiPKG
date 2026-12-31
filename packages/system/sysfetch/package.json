@@ -1,0 +1,10 @@
+{
+  "name": "sysfetch",
+  "version": "1.0.0",
+  "architecture": "x86_64",
+  "description": "Yumnei system information display (neofetch-style)",
+  "dependencies": [],
+  "files": [
+    "exf/sysfetch.yex"
+  ]
+}
