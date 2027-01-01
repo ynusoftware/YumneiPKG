@@ -1,0 +1,39 @@
+define math_min(left, right) {
+    when left < right {
+        give left;
+    }; else {
+        give right;
+    };
+};
+
+define math_max(left, right) {
+    when left > right {
+        give left;
+    }; else {
+        give right;
+    };
+};
+
+define math_clamp(value, low, high) {
+    when value < low {
+        give low;
+    }; else {
+        when value > high {
+            give high;
+        }; else {
+            give value;
+        };
+    };
+};
+
+define math_sign(value) {
+    when value < 0 {
+        give -1;
+    }; else {
+        when value > 0 {
+            give 1;
+        }; else {
+            give 0;
+        };
+    };
+};

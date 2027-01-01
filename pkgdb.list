@@ -4,3 +4,4 @@
 # Fetched by Yumnei's ypt client (ypt fetch) to /var/lib/ypt/pkgdb.list
 base-files 2.1.0 x86_64 packages/base-files-2.1.0.ypkg
 sysfetch 1.0.0 x86_64 packages/sysfetch-1.0.0.ypkg
+ytdlibs 0.4.0 x86_64 packages/ytdlibs-0.4.0.ypkg

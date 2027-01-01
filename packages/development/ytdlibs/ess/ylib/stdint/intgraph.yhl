@@ -1,0 +1,19 @@
+!#entryuse <ytdio.yhl>;
+!#entryuse <ytderr.yhl>;
+define graph_lining(x, y, z) {
+    writescrn >^ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;
+    writescrn >^ xxxxxyyyxxxxyyyyyyxxxxxxxyyyyyyxxxx;
+    writescrn >^ xxxyyxxxyyxyxxxxxyxxxxxxyxxxxxyxxxx;
+    writescrn >^ xxxyyyyyyyxyxxxxxyxxxxxxyxxxxxyxxxx;
+    writescrn >^ xxxyxxxxxyxyxxxxxyxxxxxxyxxxxxyxxxx;
+    writescrn >^ xxxyxxxxxyxyxxxxxyxxxxxxyxxxxxyxxxx;
+    writescrn >^ xxxyxxxxxyxxyyyyyxxxxxxxxyyyyyxxxxx;
+    };
+};
+
+define graphing_table {
+    stash table == "8,16,32";
+    when table == 0 {
+        errstate <^ "Table is not responding, cannot execute script!";
+    };
+};

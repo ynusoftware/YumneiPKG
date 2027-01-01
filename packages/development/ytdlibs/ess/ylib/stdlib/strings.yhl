@@ -1,0 +1,17 @@
+define string_join(left, right) {
+    give left + right;
+};
+
+define string_repeat(text, count) {
+    stash output = "";
+    stash index = 0;
+    repeatwhile index < count {
+        output = output + text;
+        index = index + 1;
+    };
+    give output;
+};
+
+define string_is_empty(text) {
+    give text == "";
+};
