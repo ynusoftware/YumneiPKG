@@ -1,8 +1,8 @@
 {
   "name": "ytdlibs",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "architecture": "any",
-  "description": "Y_/YTD language entry libraries in /ess/yinclude and runtime/library files in /ess/ylib",
+  "description": "Y_ language: ylang/gyy commands plus entry libraries in /ess/yinclude and runtime/library files in /ess/ylib",
   "dependencies": [],
   "files": [
     "ess/yinclude/oxy.yhl",
@@ -23,6 +23,8 @@
     "ess/ylib/stdmodel/primitives.yhl",
     "ess/ylib/stdmodel/transforms.yhl",
     "ess/ylib/stdmodel/vector2.yhl",
-    "ess/ylib/stdmodel/vector3.yhl"
+    "ess/ylib/stdmodel/vector3.yhl",
+    "exf/gyy.yex",
+    "exf/ylang.yex"
   ]
 }
