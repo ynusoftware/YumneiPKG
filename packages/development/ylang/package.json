@@ -1,0 +1,13 @@
+{
+  "name": "ylang",
+  "version": "0.1.0-stable",
+  "architecture": "x86_64",
+  "description": "Y_ language commands: ylang interpreter and gyy compiler (YEX)",
+  "dependencies": [
+    "ytdlibs"
+  ],
+  "files": [
+    "exf/gyy.yex",
+    "exf/ylang.yex"
+  ]
+}
