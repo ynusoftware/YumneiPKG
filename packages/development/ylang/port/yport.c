@@ -380,7 +380,7 @@ time_t time(time_t *t) { if (t) *t = 0; return 0; }
 clock_t clock(void) { return 0; }
 int nanosleep(const struct timespec *req, struct timespec *rem) { (void)req; if (rem) *rem = (struct timespec){0,0}; return 0; }
 struct tm *localtime(const time_t *t) { (void)t; static struct tm tm0; return &tm0; }
-int isatty(int fd) { return fd <= 2; }
+int isatty(int fd) { (void)fd; return 0; } /* Yumnei console has no ANSI escapes */
 int close(int fd) { (void)fd; return 0; }
 long read(int fd, void *buf, size_t n) { (void)fd; (void)buf; (void)n; return 0; }
 long write(int fd, const void *buf, size_t n) { return y_write_all(fd, buf, n); }
@@ -395,7 +395,7 @@ static YFILE y_stdin = {0,0,0,0,0,0,0,"",0};
 static YFILE y_stdout = {1,0,0,0,0,0,0,"",0};
 static YFILE y_stderr = {2,0,0,0,0,0,0,"",0};
 YFILE *stdin = &y_stdin, *stdout = &y_stdout, *stderr = &y_stderr;
-static unsigned char sys_chunk[4096];
+static unsigned char sys_chunk[65536];
 
 static int file_flush(YFILE *f)
 {
@@ -520,11 +520,42 @@ int fgetc(YFILE *f)
     if (f->pos >= f->used) { f->eof = 1; return EOF; }
     return f->buf[f->pos++];
 }
+static int yport_password_mode;
+void yport_set_password(int hidden) { yport_password_mode = hidden; }
 int getchar(void)
 {
-    /* Yumnei's SYS_KEY blocks until a key is available and returns ASCII. */
-    long key = ysys(SYS_KEY, 0, 0, 0);
-    return key > 0 ? (int)key : EOF;
+    /* Emulate a canonical terminal line: Yumnei's SYS_KEY is raw and does
+       not echo. Collect a full line here so backspace editing works and so
+       password prompts can suppress echo. The completed line (including
+       '\n') is then handed back one character at a time to Y_. */
+    static char line[1024];
+    static unsigned len, pos;
+    if (pos >= len) {
+        len = 0; pos = 0;
+        for (;;) {
+            long key = ysys(SYS_KEY, 0, 0, 0);
+            if (key < 0) return EOF;
+            int c = (int)key;
+            if (c == '\r') c = '\n';
+            if (c == '\n') {
+                if (len < sizeof(line)) line[len++] = '\n';
+                y_write_all(1, "\n", 1);
+                break;
+            }
+            if (c == '\b' || c == 127) {
+                if (len && line[len - 1] != '\n') {
+                    --len;
+                    if (!yport_password_mode) y_write_all(1, "\b \b", 3);
+                }
+                continue;
+            }
+            if (c >= 32 && c < 127 && len + 1u < sizeof(line)) {
+                line[len++] = (char)c;
+                if (!yport_password_mode) y_write_all(1, (char[1]){(char)c}, 1);
+            }
+        }
+    }
+    return (unsigned char)line[pos++];
 }
 int fileno(YFILE *f) { return f ? f->fd : -1; }
 char *fgets(char *s, int n, YFILE *f)
